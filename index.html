@@ -416,8 +416,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
     <p class="loopline">搜<i>▸</i>打<i>▸</i>撤</p>
     <p class="lede">十分钟一局。搜完箱子，清掉对手，踩上绿色撤离点站满 5 秒 —— 东西才真正是你的。<br><b>倒下就是空手回来</b>，所以每一步都得算清楚。</p>
     <div class="cta-row">
-      <a class="btn btn-primary dl-btn" href="./exfil_pc_v1.4.1.zip" data-url="./exfil_pc_v1.4.1.zip" data-file="EXFIL_PC_v1.4.1.zip"><span class="lbl">下载 PC 版</span> <span class="ico">72 MB</span></a>
-      <a class="btn dl-btn" href="./exfil_android_v1.4.1.apk" data-url="./exfil_android_v1.4.1.apk" data-file="EXFIL_安卓版_v1.4.1.apk"><span class="lbl">下载 安卓版</span> <span class="ico">31 MB</span></a>
+      <a class="btn btn-primary dl-btn" href="./exfil_pc_v1.4.1.zip.part1" data-parts="./exfil_pc_v1.4.1.zip.part1,./exfil_pc_v1.4.1.zip.part2,./exfil_pc_v1.4.1.zip.part3" data-size="44963337" data-file="EXFIL_PC_v1.4.1.zip"><span class="lbl">下载 PC 版</span> <span class="ico">43 MB</span></a>
+      <a class="btn dl-btn" href="./exfil_android_v1.4.1.apk.part1" data-parts="./exfil_android_v1.4.1.apk.part1,./exfil_android_v1.4.1.apk.part2" data-size="31249837" data-file="EXFIL_安卓版_v1.4.1.apk"><span class="lbl">下载 安卓版</span> <span class="ico">30 MB</span></a>
       <span class="ver">v1.4.1 · 2026-12-04</span>
     </div>
     <ul class="statbar">
@@ -751,24 +751,25 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
       <div class="dl-card">
         <div class="plat">WINDOWS · X64</div>
         <h3>PC 版</h3>
-        <div class="meta">EXFIL_PC_v1.4.1.zip · 72 MB · 解压即玩</div>
+        <div class="meta">EXFIL_PC_v1.4.1.zip · 43 MB · 三卷自动合并 · 解压即玩</div>
         <ul>
           <li>解压后双击「启动 EXFIL.bat」</li>
           <li>支持第一 / 第三人称切换</li>
           <li>可单机开房，也可连别人的服务器</li>
+          <li>内置服务器现装现用，要让别人下安卓包就把 apk 放进 server 目录</li>
         </ul>
-        <a class="btn btn-primary dl-btn" href="./exfil_pc_v1.4.1.zip" data-url="./exfil_pc_v1.4.1.zip" data-file="EXFIL_PC_v1.4.1.zip"><span class="lbl">下载压缩包</span> <span class="ico">ZIP</span></a>
+        <a class="btn btn-primary dl-btn" href="./exfil_pc_v1.4.1.zip.part1" data-parts="./exfil_pc_v1.4.1.zip.part1,./exfil_pc_v1.4.1.zip.part2,./exfil_pc_v1.4.1.zip.part3" data-size="44963337" data-file="EXFIL_PC_v1.4.1.zip"><span class="lbl">下载压缩包</span> <span class="ico">ZIP</span></a>
       </div>
       <div class="dl-card">
         <div class="plat">ANDROID · ARM64 / ARMV7</div>
         <h3>安卓版</h3>
-        <div class="meta">EXFIL_安卓版_v1.4.1.apk · 31 MB · 触屏适配</div>
+        <div class="meta">EXFIL_安卓版_v1.4.1.apk · 30 MB · 两卷自动合并 · 触屏适配</div>
         <ul>
           <li>手机与平板都能装，界面自适应</li>
           <li>可连局域网服务器，也可跨网连</li>
           <li>与 PC 同房间对战</li>
         </ul>
-        <a class="btn dl-btn" href="./exfil_android_v1.4.1.apk" data-url="./exfil_android_v1.4.1.apk" data-file="EXFIL_安卓版_v1.4.1.apk"><span class="lbl">下载安装包</span> <span class="ico">APK</span></a>
+        <a class="btn dl-btn" href="./exfil_android_v1.4.1.apk.part1" data-parts="./exfil_android_v1.4.1.apk.part1,./exfil_android_v1.4.1.apk.part2" data-size="31249837" data-file="EXFIL_安卓版_v1.4.1.apk"><span class="lbl">下载安装包</span> <span class="ico">APK</span></a>
       </div>
     </div>
 
@@ -944,34 +945,41 @@ window.addEventListener('resize', () => {
   }, 180);
 });
 
-/* ---------- 下载：取回文件后按正确文件名直接落盘 ---------- */
+/* ---------- 下载：多卷取回、拼接后按正确文件名落盘 ---------- */
 async function grab(btn){
-  const url = btn.dataset.url, name = btn.dataset.file;
-  if(!url || btn.dataset.busy) return;
+  const list = (btn.dataset.parts || btn.dataset.url || btn.getAttribute('href') || '')
+    .split(',').map(s => s.trim()).filter(Boolean);
+  const name = btn.dataset.file || 'download.bin';
+  const size = Number(btn.dataset.size) || 0;
+  if(!list.length || btn.dataset.busy) return;
   const lbl = btn.querySelector('.lbl');
   const origin = lbl ? lbl.textContent : '';
+  const setLbl = txt => { if(lbl) lbl.textContent = txt; };
   btn.dataset.busy = '1';
   try{
-    if(lbl) lbl.textContent = '连接中…';
-    const res = await fetch(url);
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    const total = Number(res.headers.get('content-length')) || 0;
-    const reader = res.body && res.body.getReader ? res.body.getReader() : null;
-    let blob;
-    if(reader){
-      const chunks = [];
-      let got = 0;
-      while(true){
-        const r = await reader.read();
-        if(r.done) break;
-        chunks.push(r.value);
-        got += r.value.length;
-        if(lbl && total) lbl.textContent = '下载中 ' + Math.floor(got / total * 100) + '%';
+    setLbl(list.length > 1 ? '取第 1 / ' + list.length + ' 卷…' : '连接中…');
+    const bufs = [];
+    let got = 0;
+    for(let i = 0; i < list.length; i++){
+      const res = await fetch(list[i], { cache:'no-store' });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+      if(reader){
+        while(true){
+          const r = await reader.read();
+          if(r.done) break;
+          bufs.push(r.value);
+          got += r.value.length;
+          if(size) setLbl('下载中 ' + Math.floor(got / size * 100) + '%' + (list.length > 1 ? ' · ' + (i + 1) + '/' + list.length : ''));
+        }
+      } else {
+        const ab = await res.arrayBuffer();
+        bufs.push(new Uint8Array(ab));
+        got += ab.byteLength;
+        if(size) setLbl('下载中 ' + Math.floor(got / size * 100) + '%');
       }
-      blob = new Blob(chunks, { type:'application/octet-stream' });
-    } else {
-      blob = await res.blob();
     }
+    const blob = new Blob(bufs, { type:'application/octet-stream' });
     const a = document.createElement('a');
     const href = URL.createObjectURL(blob);
     a.href = href;
@@ -981,12 +989,13 @@ async function grab(btn){
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(href), 60000);
-    if(lbl) lbl.textContent = '已开始下载';
-    setTimeout(() => { if(lbl) lbl.textContent = origin; delete btn.dataset.busy; }, 2600);
+    setLbl('已开始下载');
+    setTimeout(() => { setLbl(origin); delete btn.dataset.busy; }, 2600);
   }catch(e){
-    if(lbl) lbl.textContent = origin;
     delete btn.dataset.busy;
-    window.location.href = url;
+    if(list.length === 1){ window.location.href = list[0]; return; }
+    setLbl('分卷下载失败 · 请刷新重试');
+    setTimeout(() => setLbl(origin), 3000);
   }
 }
 document.querySelectorAll('.dl-btn').forEach(btn => {
