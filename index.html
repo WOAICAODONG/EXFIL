@@ -83,6 +83,7 @@ a{color:inherit;text-decoration:none}
 .btn-primary:hover{background:#ffa055;border-color:#ffa055;color:#0a0a0a}
 .btn-sm{padding:9px 18px;font-size:12px}
 .btn .ico{font-family:var(--mono);font-size:11px;opacity:.8}
+.btn[data-busy]{opacity:.75;pointer-events:none}
 
 /* ---------- 通用区块 ---------- */
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:3}
@@ -405,7 +406,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
   <div class="hero-bg">
-    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XE0nbxIjjovWu8xCFQJcQbBUnRg" alt="EXFIL 战局画面" width="1600" height="900">
+    <img src="assets/hero.jpg" alt="EXFIL 战局画面" width="1600" height="900">
   </div>
   <div class="hero-grid"></div>
 
@@ -415,8 +416,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
     <p class="loopline">搜<i>▸</i>打<i>▸</i>撤</p>
     <p class="lede">十分钟一局。搜完箱子，清掉对手，踩上绿色撤离点站满 5 秒 —— 东西才真正是你的。<br><b>倒下就是空手回来</b>，所以每一步都得算清楚。</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://aka.doubaocdn.com/s/wfQAlNvlQf">下载 PC 版 <span class="ico">72 MB</span></a>
-      <a class="btn" href="https://aka.doubaocdn.com/s/6OhHzm3o08">下载 安卓版 <span class="ico">31 MB</span></a>
+      <a class="btn btn-primary dl-btn" href="./exfil_pc_v1.4.1.zip" data-url="./exfil_pc_v1.4.1.zip" data-file="EXFIL_PC_v1.4.1.zip"><span class="lbl">下载 PC 版</span> <span class="ico">72 MB</span></a>
+      <a class="btn dl-btn" href="./exfil_android_v1.4.1.apk" data-url="./exfil_android_v1.4.1.apk" data-file="EXFIL_安卓版_v1.4.1.apk"><span class="lbl">下载 安卓版</span> <span class="ico">31 MB</span></a>
       <span class="ver">v1.4.1 · 2026-12-04</span>
     </div>
     <ul class="statbar">
@@ -487,7 +488,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
     </div>
 
     <figure class="shot rv">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NiCTbKKw0oGelaxl4zVc42M8nQc" alt="命中反馈：爆头金色飘字与火花" width="1600" height="900" loading="lazy">
+      <img src="assets/hit.jpg" alt="命中反馈：爆头金色飘字与火花" width="1600" height="900" loading="lazy">
       <figcaption><span>命中反馈 · 爆头 ×2.0 伤害</span><em>HIT FEEDBACK</em></figcaption>
     </figure>
   </div>
@@ -577,7 +578,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
 
       <div class="rv">
         <div class="boss-shot">
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Khlrb0jxToQ4oZxDnLocfSUNnRc" alt="熔铸者第三阶段" width="1600" height="900" loading="lazy">
+          <img src="assets/boss.jpg" alt="熔铸者第三阶段" width="1600" height="900" loading="lazy">
           <div class="tagline">熔铸者 · 第 3 阶段 · 572 / 2600</div>
         </div>
       </div>
@@ -602,7 +603,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
         <p>第一人称有完整座舱 HUD：机名、机体耐久、热量、三个技能冷却、武器模式，全在眼前。</p>
       </div>
       <div class="mech-shot rv">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FHPhbfUdfo1HeixQBpFcEsxnnGc" alt="机甲座舱 HUD" width="1600" height="900" loading="lazy">
+        <img src="assets/mech.jpg" alt="机甲座舱 HUD" width="1600" height="900" loading="lazy">
         <div class="k">MECH ONLINE · 座舱视角</div>
       </div>
     </div>
@@ -686,7 +687,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
 
     <div class="mob-grid">
       <div class="mob-shot rv">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ghtmbf4YloRuurxpQYDcKURanWf" alt="平板触屏操作界面" width="1600" height="1000" loading="lazy">
+        <img src="assets/mobile.jpg" alt="平板触屏操作界面" width="1600" height="1000" loading="lazy">
       </div>
       <div class="rv">
         <ul class="mob-list">
@@ -756,7 +757,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
           <li>支持第一 / 第三人称切换</li>
           <li>可单机开房，也可连别人的服务器</li>
         </ul>
-        <a class="btn btn-primary" href="https://aka.doubaocdn.com/s/wfQAlNvlQf">下载压缩包 <span class="ico">ZIP</span></a>
+        <a class="btn btn-primary dl-btn" href="./exfil_pc_v1.4.1.zip" data-url="./exfil_pc_v1.4.1.zip" data-file="EXFIL_PC_v1.4.1.zip"><span class="lbl">下载压缩包</span> <span class="ico">ZIP</span></a>
       </div>
       <div class="dl-card">
         <div class="plat">ANDROID · ARM64 / ARMV7</div>
@@ -767,7 +768,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--bg2
           <li>可连局域网服务器，也可跨网连</li>
           <li>与 PC 同房间对战</li>
         </ul>
-        <a class="btn" href="https://aka.doubaocdn.com/s/6OhHzm3o08">下载安装包 <span class="ico">APK</span></a>
+        <a class="btn dl-btn" href="./exfil_android_v1.4.1.apk" data-url="./exfil_android_v1.4.1.apk" data-file="EXFIL_安卓版_v1.4.1.apk"><span class="lbl">下载安装包</span> <span class="ico">APK</span></a>
       </div>
     </div>
 
@@ -941,6 +942,59 @@ window.addEventListener('resize', () => {
     const on = document.querySelector('#mechFilters .chip.on');
     renderMechs(on ? on.dataset.cls : 'all');
   }, 180);
+});
+
+/* ---------- 下载：取回文件后按正确文件名直接落盘 ---------- */
+async function grab(btn){
+  const url = btn.dataset.url, name = btn.dataset.file;
+  if(!url || btn.dataset.busy) return;
+  const lbl = btn.querySelector('.lbl');
+  const origin = lbl ? lbl.textContent : '';
+  btn.dataset.busy = '1';
+  try{
+    if(lbl) lbl.textContent = '连接中…';
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const total = Number(res.headers.get('content-length')) || 0;
+    const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+    let blob;
+    if(reader){
+      const chunks = [];
+      let got = 0;
+      while(true){
+        const r = await reader.read();
+        if(r.done) break;
+        chunks.push(r.value);
+        got += r.value.length;
+        if(lbl && total) lbl.textContent = '下载中 ' + Math.floor(got / total * 100) + '%';
+      }
+      blob = new Blob(chunks, { type:'application/octet-stream' });
+    } else {
+      blob = await res.blob();
+    }
+    const a = document.createElement('a');
+    const href = URL.createObjectURL(blob);
+    a.href = href;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 60000);
+    if(lbl) lbl.textContent = '已开始下载';
+    setTimeout(() => { if(lbl) lbl.textContent = origin; delete btn.dataset.busy; }, 2600);
+  }catch(e){
+    if(lbl) lbl.textContent = origin;
+    delete btn.dataset.busy;
+    window.location.href = url;
+  }
+}
+document.querySelectorAll('.dl-btn').forEach(btn => {
+  btn.addEventListener('click', ev => {
+    if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    grab(btn);
+  });
 });
 </script>
 </body>
